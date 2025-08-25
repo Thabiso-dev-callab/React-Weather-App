@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables */
+:root{
+  --bg-1:#0b1220;
+  --bg-2:#04203a;
+  --card:rgba(255,255,255,0.06);
+  --glass:rgba(255,255,255,0.08);
+  --text:#e6eef8;
+  --muted:#9aa6bf;
+  --accent:#2563eb;
+}
+.light{
+  --bg-1:#f2f6fc;
+  --bg-2:#dce4f2;
+  --card:rgba(255,255,255,0.9);
+  --glass:rgba(255,255,255,0.65);
+  --text:#041024;
+  --muted:#5a6b85;
+  --accent:#2563eb;
+}
+
+html,body,#root{height:100%}
+body{ margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+
+.app-bg{ min-height:100dvh; background:linear-gradient(135deg,var(--bg-1),var(--bg-2)); transition: background 300ms ease; color: var(--text); }
+.container{ max-width:1100px; margin:0 auto; padding:16px; }
+.card{ background:var(--card); backdrop-filter: blur(8px); border-radius: 16px; padding: 16px; }
+.input{ width:100%; padding:10px 12px; border-radius:12px; border:1px solid rgba(0,0,0,.08); background: var(--glass); color: var(--text); }
+.btn{ padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.15); background: transparent; color: var(--text); cursor:pointer; transition: filter 150ms; }
+.btn:hover{ filter: brightness(1.05); }
+.btn:disabled{ opacity:.6; cursor:not-allowed; }
+.pill{ background: var(--glass); padding: 8px 12px; border-radius: 12px; display:inline-flex; flex-direction:column; gap:4px; min-width:84px; align-items:center; }
+.small{ color: var(--muted); font-size: .9rem; }
+.big{ font-size: 2.5rem; font-weight: 800; }
+.tab{ padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(0,0,0,.08); cursor:pointer; }
+.tab-active{ background: var(--accent); color: white; border-color: transparent; }
+.tab-inactive{ background: var(--glass); color: var(--text); }
+.alert{ border-left: 4px solid #ef4444; background: rgba(239,68,68,.12); color: #fecaca; }
+.light .alert{ color: #7f1d1d; background: #fee2e2; }
+.toggle{ padding:6px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.15); cursor:pointer; background: var(--glass); color: var(--text); }
+.toggle:hover{ filter: brightness(1.05); }
+.layout{ display:grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 1024px){ .layout{ grid-template-columns: 1fr 320px; align-items: start; } }
+
+/* Focus & hover cues */
+a, button { cursor: pointer; }
+button:hover, .tab:hover { filter: brightness(1.08); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
